@@ -1,14 +1,10 @@
 // CONFIGURACIÓN (debe coincidir con index.html)
 const CFG = {
-  TOTAL_RIFAS: 50,          // cantidad de rifas (talonarios)
-  NUMEROS_POR_RIFA: 15,     // números por rifa
-  // Después de esta fecha/hora ya no se aceptan reservas (hora de Chile):
+  TOTAL_RIFAS: 50,
+  NUMEROS_POR_RIFA: 15,
   CIERRE_VENTAS: '2026-12-23T21:00:00-03:00',
-  // Clave para entrar al panel de administración (cámbiala):
-  CLAVE_ADMIN: 'cambia-esta-clave',
-  // Carpeta de Drive donde se guardan los comprobantes:
+  CLAVE_ADMIN: 'clave',
   CARPETA_COMPROBANTES: 'Rifa 2026 · Comprobantes',
-  // Tamaño máximo de comprobante (MB):
   MAX_MB: 8,
 };
 // FIN DE LA CONFIGURACIÓN
@@ -22,7 +18,6 @@ const C = { FECHA: 0, NUM: 1, RIFA: 2, NOMBRE: 3, TEL: 4, PAGO: 5, ESTADO: 6,
             COMP: 7, ID: 8, TOTAL: 9, NOTAS: 10 };
 const SORTEO_COLS = ['Orden', 'Premio', 'Número', 'Rifa', 'Nombre', 'Teléfono', 'Fecha'];
 
-/** Ejecuta esta función UNA vez desde el editor (botón ▶ Ejecutar). */
 function instalar() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let r = ss.getSheetByName(HOJA_RESERVAS) || ss.insertSheet(HOJA_RESERVAS);
@@ -36,7 +31,6 @@ function instalar() {
   let e = ss.getSheetByName(HOJA_EFECTIVO) || ss.insertSheet(HOJA_EFECTIVO);
   e.clear();
   e.getRange('A1').setFormula(
-    // (setFormula usa siempre comas y nombres en inglés, sin importar el idioma de la planilla)
     '=IFERROR(QUERY(Reservas!A:K, "select D, E, B, C, J, A, I where F = \'Efectivo\' and G <> \'Pagado\' order by E, B", 1), "Nadie debe efectivo")'
   );
   e.setFrozenRows(1);
