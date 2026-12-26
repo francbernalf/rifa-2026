@@ -1,6 +1,6 @@
-# Gran Rifa Navideña 🎄
+# Gran Rifa Navideña
 
-Web app I used to sell and draw a real family raffle in December 2026: 50 raffles of 15 numbers (750 tickets) and 30 prizes.
+Web app I used to sell and draw a real family raffle in December 2026: 50 raffles of 15 numbers and 30 prizes.
 
 **[Live demo](https://francbernalf.github.io/rifa-2026/)** · admin panel: add `#admin` to the URL (password: `demo`)
 
