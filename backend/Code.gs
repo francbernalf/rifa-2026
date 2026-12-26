@@ -1,16 +1,4 @@
-/**
- * ============================================================
- *  RIFA DE FIN DE AÑO · Backend en Google Apps Script
- * ============================================================
- *  Este código vive "pegado" a una planilla de Google Sheets.
- *  Guarda las reservas, los comprobantes (en tu Google Drive)
- *  y los resultados del sorteo. Solo tú puedes ver la planilla.
- *
- *  Instalación: ver GUIA.md (pasos 1 a 4).
- * ============================================================
- */
-
-// ⭐⭐⭐ CONFIGURACIÓN (debe coincidir con index.html) ⭐⭐⭐
+// CONFIGURACIÓN (debe coincidir con index.html)
 const CFG = {
   TOTAL_RIFAS: 50,          // cantidad de rifas (talonarios)
   NUMEROS_POR_RIFA: 15,     // números por rifa
@@ -23,7 +11,7 @@ const CFG = {
   // Tamaño máximo de comprobante (MB):
   MAX_MB: 8,
 };
-// ⭐⭐⭐ FIN DE LA CONFIGURACIÓN ⭐⭐⭐
+// FIN DE LA CONFIGURACIÓN
 
 const HOJA_RESERVAS = 'Reservas';
 const HOJA_EFECTIVO = 'Efectivo pendiente';
